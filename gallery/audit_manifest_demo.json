@@ -1,0 +1,410 @@
+{
+  "algorithm": "stratified_block",
+  "allocation": {
+    "counts": {
+      "A": 120,
+      "B": 60
+    },
+    "file": "stratified_allocation_demo.csv",
+    "proportions": {
+      "A": 0.666666666667,
+      "B": 0.333333333333
+    },
+    "rows": 180,
+    "sha256": "dfd9ad29e188d8986dd500ee2b4fa5e19aa8842f620de9f8b02d47a4ac06a8f9",
+    "target_proportions": {
+      "A": 0.666666666667,
+      "B": 0.333333333333
+    }
+  },
+  "arms": [
+    "A",
+    "B"
+  ],
+  "balance": {
+    "df": 5,
+    "fisher_exact_2x2": null,
+    "p_value": 1.0,
+    "sparse_expected_counts": false,
+    "statistic": 0.0,
+    "test": "pearson_chi_square"
+  },
+  "blocks": [
+    {
+      "allocated": 9,
+      "block_id": 1,
+      "complete": true,
+      "counts": {
+        "A": 6,
+        "B": 3
+      },
+      "exact_ratio": true,
+      "planned_size": 9,
+      "stratum": "center=C1; risk=low"
+    },
+    {
+      "allocated": 6,
+      "block_id": 2,
+      "complete": true,
+      "counts": {
+        "A": 4,
+        "B": 2
+      },
+      "exact_ratio": true,
+      "planned_size": 6,
+      "stratum": "center=C1; risk=low"
+    },
+    {
+      "allocated": 9,
+      "block_id": 3,
+      "complete": true,
+      "counts": {
+        "A": 6,
+        "B": 3
+      },
+      "exact_ratio": true,
+      "planned_size": 9,
+      "stratum": "center=C1; risk=low"
+    },
+    {
+      "allocated": 6,
+      "block_id": 4,
+      "complete": true,
+      "counts": {
+        "A": 4,
+        "B": 2
+      },
+      "exact_ratio": true,
+      "planned_size": 6,
+      "stratum": "center=C1; risk=low"
+    },
+    {
+      "allocated": 9,
+      "block_id": 5,
+      "complete": true,
+      "counts": {
+        "A": 6,
+        "B": 3
+      },
+      "exact_ratio": true,
+      "planned_size": 9,
+      "stratum": "center=C1; risk=high"
+    },
+    {
+      "allocated": 6,
+      "block_id": 6,
+      "complete": true,
+      "counts": {
+        "A": 4,
+        "B": 2
+      },
+      "exact_ratio": true,
+      "planned_size": 6,
+      "stratum": "center=C1; risk=high"
+    },
+    {
+      "allocated": 9,
+      "block_id": 7,
+      "complete": true,
+      "counts": {
+        "A": 6,
+        "B": 3
+      },
+      "exact_ratio": true,
+      "planned_size": 9,
+      "stratum": "center=C1; risk=high"
+    },
+    {
+      "allocated": 6,
+      "block_id": 8,
+      "complete": true,
+      "counts": {
+        "A": 4,
+        "B": 2
+      },
+      "exact_ratio": true,
+      "planned_size": 6,
+      "stratum": "center=C1; risk=high"
+    },
+    {
+      "allocated": 6,
+      "block_id": 9,
+      "complete": true,
+      "counts": {
+        "A": 4,
+        "B": 2
+      },
+      "exact_ratio": true,
+      "planned_size": 6,
+      "stratum": "center=C2; risk=low"
+    },
+    {
+      "allocated": 9,
+      "block_id": 10,
+      "complete": true,
+      "counts": {
+        "A": 6,
+        "B": 3
+      },
+      "exact_ratio": true,
+      "planned_size": 9,
+      "stratum": "center=C2; risk=low"
+    },
+    {
+      "allocated": 6,
+      "block_id": 11,
+      "complete": true,
+      "counts": {
+        "A": 4,
+        "B": 2
+      },
+      "exact_ratio": true,
+      "planned_size": 6,
+      "stratum": "center=C2; risk=low"
+    },
+    {
+      "allocated": 9,
+      "block_id": 12,
+      "complete": true,
+      "counts": {
+        "A": 6,
+        "B": 3
+      },
+      "exact_ratio": true,
+      "planned_size": 9,
+      "stratum": "center=C2; risk=low"
+    },
+    {
+      "allocated": 6,
+      "block_id": 13,
+      "complete": true,
+      "counts": {
+        "A": 4,
+        "B": 2
+      },
+      "exact_ratio": true,
+      "planned_size": 6,
+      "stratum": "center=C2; risk=high"
+    },
+    {
+      "allocated": 9,
+      "block_id": 14,
+      "complete": true,
+      "counts": {
+        "A": 6,
+        "B": 3
+      },
+      "exact_ratio": true,
+      "planned_size": 9,
+      "stratum": "center=C2; risk=high"
+    },
+    {
+      "allocated": 6,
+      "block_id": 15,
+      "complete": true,
+      "counts": {
+        "A": 4,
+        "B": 2
+      },
+      "exact_ratio": true,
+      "planned_size": 6,
+      "stratum": "center=C2; risk=high"
+    },
+    {
+      "allocated": 9,
+      "block_id": 16,
+      "complete": true,
+      "counts": {
+        "A": 6,
+        "B": 3
+      },
+      "exact_ratio": true,
+      "planned_size": 9,
+      "stratum": "center=C2; risk=high"
+    },
+    {
+      "allocated": 9,
+      "block_id": 17,
+      "complete": true,
+      "counts": {
+        "A": 6,
+        "B": 3
+      },
+      "exact_ratio": true,
+      "planned_size": 9,
+      "stratum": "center=C3; risk=low"
+    },
+    {
+      "allocated": 6,
+      "block_id": 18,
+      "complete": true,
+      "counts": {
+        "A": 4,
+        "B": 2
+      },
+      "exact_ratio": true,
+      "planned_size": 6,
+      "stratum": "center=C3; risk=low"
+    },
+    {
+      "allocated": 9,
+      "block_id": 19,
+      "complete": true,
+      "counts": {
+        "A": 6,
+        "B": 3
+      },
+      "exact_ratio": true,
+      "planned_size": 9,
+      "stratum": "center=C3; risk=low"
+    },
+    {
+      "allocated": 6,
+      "block_id": 20,
+      "complete": true,
+      "counts": {
+        "A": 4,
+        "B": 2
+      },
+      "exact_ratio": true,
+      "planned_size": 6,
+      "stratum": "center=C3; risk=low"
+    },
+    {
+      "allocated": 9,
+      "block_id": 21,
+      "complete": true,
+      "counts": {
+        "A": 6,
+        "B": 3
+      },
+      "exact_ratio": true,
+      "planned_size": 9,
+      "stratum": "center=C3; risk=high"
+    },
+    {
+      "allocated": 6,
+      "block_id": 22,
+      "complete": true,
+      "counts": {
+        "A": 4,
+        "B": 2
+      },
+      "exact_ratio": true,
+      "planned_size": 6,
+      "stratum": "center=C3; risk=high"
+    },
+    {
+      "allocated": 9,
+      "block_id": 23,
+      "complete": true,
+      "counts": {
+        "A": 6,
+        "B": 3
+      },
+      "exact_ratio": true,
+      "planned_size": 9,
+      "stratum": "center=C3; risk=high"
+    },
+    {
+      "allocated": 6,
+      "block_id": 24,
+      "complete": true,
+      "counts": {
+        "A": 4,
+        "B": 2
+      },
+      "exact_ratio": true,
+      "planned_size": 6,
+      "stratum": "center=C3; risk=high"
+    }
+  ],
+  "consort": "Participants were randomly assigned to A and B in a 2:1 ratio using computer-generated permuted block randomization with randomly varying block sizes (6, 9), stratified by center (C1, C2, C3) and risk (low, high). A separate allocation sequence was generated independently within each of the 6 strata. The allocation sequence was generated with the deterministic SplitMix64 pseudorandom generator using seed 20260101 and archived together with its SHA-256 digest (dfd9ad29e188d8986dd500ee2b4fa5e19aa8842f620de9f8b02d47a4ac06a8f9). The digest and the complete allocation table allow independent verification of the sequence after database lock. Allocation concealment should be maintained with sequentially numbered, opaque, sealed envelopes or a central web/IVR randomization service; the sequence must not be accessible to participants, recruiters or outcome assessors. Reporting follows the CONSORT 2010 statement.",
+  "factor_balance": [],
+  "method_label": "Stratified permuted block randomization",
+  "n": 180,
+  "parameters": {
+    "block_sizes": [
+      6,
+      9
+    ],
+    "strata": {
+      "center": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "risk": [
+        "low",
+        "high"
+      ]
+    }
+  },
+  "ratio": [
+    2,
+    1
+  ],
+  "schema": "rct-rand-audit/1.0",
+  "seed": 20260101,
+  "strata": [
+    {
+      "counts": {
+        "A": 20,
+        "B": 10
+      },
+      "stratum": "center=C1; risk=low",
+      "target_ratio_met": true,
+      "total": 30
+    },
+    {
+      "counts": {
+        "A": 20,
+        "B": 10
+      },
+      "stratum": "center=C1; risk=high",
+      "target_ratio_met": true,
+      "total": 30
+    },
+    {
+      "counts": {
+        "A": 20,
+        "B": 10
+      },
+      "stratum": "center=C2; risk=low",
+      "target_ratio_met": true,
+      "total": 30
+    },
+    {
+      "counts": {
+        "A": 20,
+        "B": 10
+      },
+      "stratum": "center=C2; risk=high",
+      "target_ratio_met": true,
+      "total": 30
+    },
+    {
+      "counts": {
+        "A": 20,
+        "B": 10
+      },
+      "stratum": "center=C3; risk=low",
+      "target_ratio_met": true,
+      "total": 30
+    },
+    {
+      "counts": {
+        "A": 20,
+        "B": 10
+      },
+      "stratum": "center=C3; risk=high",
+      "target_ratio_met": true,
+      "total": 30
+    }
+  ],
+  "tool": {
+    "name": "clinical-trial-randomization-cli",
+    "prng": "SplitMix64 (integer-only, platform independent)",
+    "version": "1.0.0"
+  }
+}

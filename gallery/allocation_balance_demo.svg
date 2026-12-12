@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="600" viewBox="0 0 1120 600" role="img" aria-labelledby="title desc">
+<title id="title">Clinical trial randomization balance</title>
+<desc id="desc">Left: cumulative allocation share by enrollment order against the target ratio. Right: per-stratum arm counts. Synthetic demonstration data only.</desc>
+<rect width="1120" height="600" fill="#ffffff"/>
+<text x="32" y="42" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1a202c">Allocation balance under stratified permuted-block randomization</text>
+<text x="32" y="68" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6778">Synthetic demo (synthetic_demo_only) · Stratified permuted block randomization · n = 180 · ratio 2:1 · seed 20260101</text>
+<text x="32" y="88" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#5b6778">Vertical guides mark completed permuted blocks; dashed lines mark the target allocation share.</text>
+<text x="72.00" y="118.00" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1a202c">Cumulative allocation share</text>
+<text x="668.00" y="118.00" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1a202c">Arm counts by stratum</text>
+<rect x="72.00" y="136.00" width="520.00" height="340.00" fill="#fbfcfe" stroke="#4a5568" stroke-width="1"/>
+<line x1="72.00" y1="476.00" x2="592.00" y2="476.00" stroke="#d7dde5" stroke-width="1"/>
+<text x="62.00" y="480.00" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#5b6778">0%</text>
+<line x1="72.00" y1="391.00" x2="592.00" y2="391.00" stroke="#d7dde5" stroke-width="1"/>
+<text x="62.00" y="395.00" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#5b6778">25%</text>
+<line x1="72.00" y1="306.00" x2="592.00" y2="306.00" stroke="#d7dde5" stroke-width="1"/>
+<text x="62.00" y="310.00" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#5b6778">50%</text>
+<line x1="72.00" y1="221.00" x2="592.00" y2="221.00" stroke="#d7dde5" stroke-width="1"/>
+<text x="62.00" y="225.00" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#5b6778">75%</text>
+<line x1="72.00" y1="136.00" x2="592.00" y2="136.00" stroke="#d7dde5" stroke-width="1"/>
+<text x="62.00" y="140.00" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#5b6778">100%</text>
+<line x1="95.24" y1="136.00" x2="95.24" y2="476.00" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="112.67" y1="136.00" x2="112.67" y2="476.00" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="138.82" y1="136.00" x2="138.82" y2="476.00" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="156.25" y1="136.00" x2="156.25" y2="476.00" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="182.39" y1="136.00" x2="182.39" y2="476.00" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="199.82" y1="136.00" x2="199.82" y2="476.00" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="225.97" y1="136.00" x2="225.97" y2="476.00" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="243.40" y1="136.00" x2="243.40" y2="476.00" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="260.83" y1="136.00" x2="260.83" y2="476.00" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="286.97" y1="136.00" x2="286.97" y2="476.00" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="304.40" y1="136.00" x2="304.40" y2="476.00" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="330.55" y1="136.00" x2="330.55" y2="476.00" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="347.98" y1="136.00" x2="347.98" y2="476.00" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="374.12" y1="136.00" x2="374.12" y2="476.00" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="391.55" y1="136.00" x2="391.55" y2="476.00" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="417.70" y1="136.00" x2="417.70" y2="476.00" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="443.84" y1="136.00" x2="443.84" y2="476.00" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="461.27" y1="136.00" x2="461.27" y2="476.00" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="487.42" y1="136.00" x2="487.42" y2="476.00" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="504.85" y1="136.00" x2="504.85" y2="476.00" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="530.99" y1="136.00" x2="530.99" y2="476.00" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="548.42" y1="136.00" x2="548.42" y2="476.00" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="574.57" y1="136.00" x2="574.57" y2="476.00" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="72.00" y1="249.33" x2="592.00" y2="249.33" stroke="#1f5fa9" stroke-width="1.4" stroke-dasharray="6 4" opacity="0.55"/>
+<line x1="72.00" y1="362.67" x2="592.00" y2="362.67" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="6 4" opacity="0.55"/>
+<polyline points="72.00,136.00 74.91,306.00 77.81,249.33 80.72,306.00 83.62,272.00 86.53,249.33 89.43,233.14 92.34,221.00 95.24,249.33 98.15,238.00 101.05,228.73 103.96,249.33 106.86,240.62 109.77,257.43 112.67,249.33 115.58,242.25 118.48,236.00 121.39,230.44 124.29,225.47 127.20,221.00 130.10,216.95 133.01,228.73 135.91,239.48 138.82,249.33 141.72,244.80 144.63,240.62 147.53,236.74 150.44,245.29 153.34,253.24 156.25,249.33 159.15,245.68 162.06,242.25 164.96,239.03 167.87,236.00 170.77,242.86 173.68,239.89 176.58,237.08 179.49,243.37 182.39,249.33 185.30,246.50 188.20,243.80 191.11,249.33 194.01,254.60 196.92,251.91 199.82,249.33 202.73,246.87 205.63,251.74 208.54,249.33 211.44,247.02 214.35,244.80 217.25,249.33 220.16,253.69 223.06,251.47 225.97,249.33 228.87,247.27 231.78,251.36 234.68,249.33 237.59,247.38 240.49,245.49 243.40,249.33 246.30,247.48 249.21,245.68 252.11,249.33 255.02,252.88 257.92,251.08 260.83,249.33 263.73,247.64 266.64,246.00 269.54,249.33 272.45,247.71 275.35,250.93 278.26,249.33 281.16,252.44 284.07,250.86 286.97,249.33 289.88,252.32 292.78,250.81 295.69,249.33 298.59,247.90 301.50,246.50 304.40,249.33 307.31,247.95 310.21,246.60 313.12,245.29 316.02,244.00 318.93,242.74 321.83,241.52 324.74,244.18 327.64,246.79 330.55,249.33 333.45,251.82 336.36,254.26 339.26,252.99 342.17,251.74 345.07,250.53 347.98,249.33 350.88,248.16 353.79,247.02 356.69,249.33 359.60,251.60 362.50,253.82 365.41,252.67 368.31,251.53 371.22,250.42 374.12,249.33 377.03,251.47 379.93,250.39 382.84,249.33 385.74,251.41 388.65,250.36 391.55,249.33 394.46,251.36 397.36,250.34 400.27,252.32 403.17,254.26 406.08,253.24 408.98,252.24 411.89,251.25 414.79,250.29 417.70,249.33 420.60,248.40 423.51,247.48 426.41,249.33 429.32,248.42 432.22,250.24 435.13,249.33 438.03,251.12 440.94,250.22 443.84,249.33 446.75,248.46 449.65,247.60 452.56,246.76 455.46,245.92 458.37,247.64 461.27,249.33 464.18,248.50 467.08,247.68 469.99,249.33 472.89,248.52 475.80,247.71 478.70,249.33 481.61,250.93 484.51,250.13 487.42,249.33 490.32,250.90 493.23,250.11 496.13,249.33 499.04,250.86 501.94,250.09 504.85,249.33 507.75,250.83 510.66,252.32 513.56,251.56 516.47,250.81 519.37,252.26 522.28,251.51 525.18,250.78 528.09,250.05 530.99,249.33 533.90,250.75 536.80,250.04 539.71,249.33 542.61,248.64 545.52,250.02 548.42,249.33 551.33,248.65 554.23,247.98 557.14,249.33 560.04,248.66 562.95,248.00 565.85,247.35 568.76,248.67 571.66,248.02 574.57,249.33 577.47,250.63 580.38,249.98 583.28,249.33 586.19,248.70 589.09,249.97 592.00,249.33" fill="none" stroke="#1f5fa9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="72.00,476.00 74.91,306.00 77.81,362.67 80.72,306.00 83.62,340.00 86.53,362.67 89.43,378.86 92.34,391.00 95.24,362.67 98.15,374.00 101.05,383.27 103.96,362.67 106.86,371.38 109.77,354.57 112.67,362.67 115.58,369.75 118.48,376.00 121.39,381.56 124.29,386.53 127.20,391.00 130.10,395.05 133.01,383.27 135.91,372.52 138.82,362.67 141.72,367.20 144.63,371.38 147.53,375.26 150.44,366.71 153.34,358.76 156.25,362.67 159.15,366.32 162.06,369.75 164.96,372.97 167.87,376.00 170.77,369.14 173.68,372.11 176.58,374.92 179.49,368.63 182.39,362.67 185.30,365.50 188.20,368.20 191.11,362.67 194.01,357.40 196.92,360.09 199.82,362.67 202.73,365.13 205.63,360.26 208.54,362.67 211.44,364.98 214.35,367.20 217.25,362.67 220.16,358.31 223.06,360.53 225.97,362.67 228.87,364.73 231.78,360.64 234.68,362.67 237.59,364.62 240.49,366.51 243.40,362.67 246.30,364.52 249.21,366.32 252.11,362.67 255.02,359.12 257.92,360.92 260.83,362.67 263.73,364.36 266.64,366.00 269.54,362.67 272.45,364.29 275.35,361.07 278.26,362.67 281.16,359.56 284.07,361.14 286.97,362.67 289.88,359.68 292.78,361.19 295.69,362.67 298.59,364.10 301.50,365.50 304.40,362.67 307.31,364.05 310.21,365.40 313.12,366.71 316.02,368.00 318.93,369.26 321.83,370.48 324.74,367.82 327.64,365.21 330.55,362.67 333.45,360.18 336.36,357.74 339.26,359.01 342.17,360.26 345.07,361.47 347.98,362.67 350.88,363.84 353.79,364.98 356.69,362.67 359.60,360.40 362.50,358.18 365.41,359.33 368.31,360.47 371.22,361.58 374.12,362.67 377.03,360.53 379.93,361.61 382.84,362.67 385.74,360.59 388.65,361.64 391.55,362.67 394.46,360.64 397.36,361.66 400.27,359.68 403.17,357.74 406.08,358.76 408.98,359.76 411.89,360.75 414.79,361.71 417.70,362.67 420.60,363.60 423.51,364.52 426.41,362.67 429.32,363.58 432.22,361.76 435.13,362.67 438.03,360.88 440.94,361.78 443.84,362.67 446.75,363.54 449.65,364.40 452.56,365.24 455.46,366.08 458.37,364.36 461.27,362.67 464.18,363.50 467.08,364.32 469.99,362.67 472.89,363.48 475.80,364.29 478.70,362.67 481.61,361.07 484.51,361.87 487.42,362.67 490.32,361.10 493.23,361.89 496.13,362.67 499.04,361.14 501.94,361.91 504.85,362.67 507.75,361.17 510.66,359.68 513.56,360.44 516.47,361.19 519.37,359.74 522.28,360.49 525.18,361.22 528.09,361.95 530.99,362.67 533.90,361.25 536.80,361.96 539.71,362.67 542.61,363.36 545.52,361.98 548.42,362.67 551.33,363.35 554.23,364.02 557.14,362.67 560.04,363.34 562.95,364.00 565.85,364.65 568.76,363.33 571.66,363.98 574.57,362.67 577.47,361.37 580.38,362.02 583.28,362.67 586.19,363.30 589.09,362.03 592.00,362.67" fill="none" stroke="#c0392b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="72.00" y1="476.00" x2="592.00" y2="476.00" stroke="#4a5568" stroke-width="1"/>
+<text x="72.00" y="496.00" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#5b6778">1</text>
+<text x="199.82" y="496.00" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#5b6778">45</text>
+<text x="330.55" y="496.00" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#5b6778">90</text>
+<text x="461.27" y="496.00" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#5b6778">135</text>
+<text x="592.00" y="496.00" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#5b6778">180</text>
+<text x="332.00" y="518.00" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#5b6778">Enrollment order</text>
+<rect x="82.00" y="144.00" width="220" height="62.00" fill="#ffffff" fill-opacity="0.88" stroke="#d7dde5" stroke-width="1" rx="4"/>
+<line x1="90.00" y1="160.00" x2="112.00" y2="160.00" stroke="#1f5fa9" stroke-width="3"/>
+<text x="118.00" y="164.00" font-size="12" fill="#1a202c">A (target 66.7%)</text>
+<line x1="90.00" y1="180.00" x2="112.00" y2="180.00" stroke="#c0392b" stroke-width="3"/>
+<text x="118.00" y="184.00" font-size="12" fill="#1a202c">B (target 33.3%)</text>
+<rect x="668.00" y="136.00" width="384.00" height="340.00" fill="#fbfcfe" stroke="#4a5568" stroke-width="1"/>
+<line x1="668.00" y1="476.00" x2="1052.00" y2="476.00" stroke="#d7dde5" stroke-width="1"/>
+<text x="660.00" y="480.00" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#5b6778">0</text>
+<line x1="668.00" y1="391.00" x2="1052.00" y2="391.00" stroke="#d7dde5" stroke-width="1"/>
+<text x="660.00" y="395.00" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#5b6778">5</text>
+<line x1="668.00" y1="306.00" x2="1052.00" y2="306.00" stroke="#d7dde5" stroke-width="1"/>
+<text x="660.00" y="310.00" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#5b6778">10</text>
+<line x1="668.00" y1="221.00" x2="1052.00" y2="221.00" stroke="#d7dde5" stroke-width="1"/>
+<text x="660.00" y="225.00" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#5b6778">15</text>
+<line x1="668.00" y1="136.00" x2="1052.00" y2="136.00" stroke="#d7dde5" stroke-width="1"/>
+<text x="660.00" y="140.00" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#5b6778">20</text>
+<rect x="678.24" y="160.00" width="20.26" height="316.00" fill="#1f5fa9" opacity="0.9"/>
+<text x="688.37" y="156.00" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1a202c">20</text>
+<rect x="701.50" y="318.00" width="20.26" height="158.00" fill="#c0392b" opacity="0.9"/>
+<text x="711.63" y="314.00" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1a202c">10</text>
+<text x="700.00" y="492.00" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5b6778" transform="rotate(-28 700.00 492.00)">center C1 / risk low</text>
+<rect x="742.24" y="160.00" width="20.26" height="316.00" fill="#1f5fa9" opacity="0.9"/>
+<text x="752.37" y="156.00" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1a202c">20</text>
+<rect x="765.50" y="318.00" width="20.26" height="158.00" fill="#c0392b" opacity="0.9"/>
+<text x="775.63" y="314.00" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1a202c">10</text>
+<text x="764.00" y="492.00" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5b6778" transform="rotate(-28 764.00 492.00)">center C1 / risk high</text>
+<rect x="806.24" y="160.00" width="20.26" height="316.00" fill="#1f5fa9" opacity="0.9"/>
+<text x="816.37" y="156.00" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1a202c">20</text>
+<rect x="829.50" y="318.00" width="20.26" height="158.00" fill="#c0392b" opacity="0.9"/>
+<text x="839.63" y="314.00" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1a202c">10</text>
+<text x="828.00" y="492.00" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5b6778" transform="rotate(-28 828.00 492.00)">center C2 / risk low</text>
+<rect x="870.24" y="160.00" width="20.26" height="316.00" fill="#1f5fa9" opacity="0.9"/>
+<text x="880.37" y="156.00" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1a202c">20</text>
+<rect x="893.50" y="318.00" width="20.26" height="158.00" fill="#c0392b" opacity="0.9"/>
+<text x="903.63" y="314.00" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1a202c">10</text>
+<text x="892.00" y="492.00" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5b6778" transform="rotate(-28 892.00 492.00)">center C2 / risk high</text>
+<rect x="934.24" y="160.00" width="20.26" height="316.00" fill="#1f5fa9" opacity="0.9"/>
+<text x="944.37" y="156.00" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1a202c">20</text>
+<rect x="957.50" y="318.00" width="20.26" height="158.00" fill="#c0392b" opacity="0.9"/>
+<text x="967.63" y="314.00" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1a202c">10</text>
+<text x="956.00" y="492.00" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5b6778" transform="rotate(-28 956.00 492.00)">center C3 / risk low</text>
+<rect x="998.24" y="160.00" width="20.26" height="316.00" fill="#1f5fa9" opacity="0.9"/>
+<text x="1008.37" y="156.00" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1a202c">20</text>
+<rect x="1021.50" y="318.00" width="20.26" height="158.00" fill="#c0392b" opacity="0.9"/>
+<text x="1031.63" y="314.00" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1a202c">10</text>
+<text x="1020.00" y="492.00" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5b6778" transform="rotate(-28 1020.00 492.00)">center C3 / risk high</text>
+<text x="32" y="582.00" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#5b6778">Synthetic data only · allocation SHA-256 dfd9ad29e188d8986dd500ee… · clinical-trial-randomization-cli v1.0.0</text>
+</svg>

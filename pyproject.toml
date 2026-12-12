@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clinical-trial-randomization-cli"
+version = "1.0.0"
+description = "Zero-dependency Python library and CLI for clinical trial randomization (simple, variable permuted block, stratified block, Pocock-Simon minimization) with SHA-256 audit verification, SVG balance plots and an R cross-check"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Rex", email = "871922384@qq.com" }]
+keywords = [
+    "clinical trials",
+    "randomization",
+    "permuted block randomization",
+    "stratified randomization",
+    "minimization",
+    "Pocock-Simon",
+    "CONSORT",
+    "allocation concealment",
+    "biostatistics",
+    "reproducibility",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Healthcare Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://jikeyan.cn/en/"
+Repository = "https://github.com/871922384/clinical-trial-randomization-cli"
+Issues = "https://github.com/871922384/clinical-trial-randomization-cli/issues"
+Changelog = "https://github.com/871922384/clinical-trial-randomization-cli/releases"
+
+[project.scripts]
+rct-rand = "rct_rand.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+rct_rand = ["py.typed"]

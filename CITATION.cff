@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this software in methodological work, please cite it as below."
+type: software
+title: "clinical-trial-randomization-cli"
+version: 1.0.0
+date-released: 2026-12-12
+license: MIT
+repository-code: "https://github.com/871922384/clinical-trial-randomization-cli"
+url: "https://jikeyan.cn/en/"
+authors:
+  - family-names: "Rex"
+    given-names: "Rex"
+    email: "871922384@qq.com"
+keywords:
+  - clinical trials
+  - randomization
+  - permuted block randomization
+  - stratified randomization
+  - Pocock-Simon minimization
+  - CONSORT
+  - reproducibility
+abstract: >-
+  Zero-dependency Python library and command-line tool for generating and
+  auditing clinical trial allocation schedules: simple randomization,
+  fixed and variable permuted block randomization, stratified permuted block
+  randomization, and Pocock-Simon covariate-adaptive minimization. Every run
+  produces a deterministic allocation table, a SHA-256 audit manifest, an
+  automated balance report with Pearson chi-square testing, a CONSORT-style
+  methods paragraph, and a publication-grade vector SVG. An R base script
+  independently re-checks the allocation table.
