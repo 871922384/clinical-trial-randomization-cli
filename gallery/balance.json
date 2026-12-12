@@ -1,0 +1,639 @@
+{
+  "arm_column": "arm",
+  "arms": [
+    "A",
+    "B",
+    "C"
+  ],
+  "categorical": [
+    {
+      "by_arm": {
+        "A": {
+          "counts": {
+            "F": 20,
+            "M": 40
+          },
+          "n": 60,
+          "proportions": {
+            "F": 0.333333333333,
+            "M": 0.666666666667
+          }
+        },
+        "B": {
+          "counts": {
+            "F": 34,
+            "M": 26
+          },
+          "n": 60,
+          "proportions": {
+            "F": 0.566666666667,
+            "M": 0.433333333333
+          }
+        },
+        "C": {
+          "counts": {
+            "F": 29,
+            "M": 31
+          },
+          "n": 60,
+          "proportions": {
+            "F": 0.483333333333,
+            "M": 0.516666666667
+          }
+        }
+      },
+      "chi2": {
+        "columns": 3,
+        "cramers_v": 0.193677226888,
+        "df": 2,
+        "min_expected": 27.6666666667,
+        "n": 180,
+        "p_value": 0.0341846645871,
+        "rows": 2,
+        "statistic": 6.75195627872
+      },
+      "comparisons": [
+        {
+          "arm": "A",
+          "comparator": "rest",
+          "level": "F",
+          "proportion_arm": 0.333333333333,
+          "proportion_comparator": 0.525,
+          "smd": -0.39470803616
+        },
+        {
+          "arm": "A",
+          "comparator": "rest",
+          "level": "M",
+          "proportion_arm": 0.666666666667,
+          "proportion_comparator": 0.475,
+          "smd": 0.39470803616
+        },
+        {
+          "arm": "B",
+          "comparator": "rest",
+          "level": "F",
+          "proportion_arm": 0.566666666667,
+          "proportion_comparator": 0.408333333333,
+          "smd": 0.320815070309
+        },
+        {
+          "arm": "B",
+          "comparator": "rest",
+          "level": "M",
+          "proportion_arm": 0.433333333333,
+          "proportion_comparator": 0.591666666667,
+          "smd": -0.320815070309
+        },
+        {
+          "arm": "C",
+          "comparator": "rest",
+          "level": "F",
+          "proportion_arm": 0.483333333333,
+          "proportion_comparator": 0.45,
+          "smd": 0.0668526270465
+        },
+        {
+          "arm": "C",
+          "comparator": "rest",
+          "level": "M",
+          "proportion_arm": 0.516666666667,
+          "proportion_comparator": 0.55,
+          "smd": -0.0668526270465
+        }
+      ],
+      "kind": "categorical",
+      "levels": [
+        "F",
+        "M"
+      ],
+      "max_abs_smd": 0.39470803616,
+      "n_missing": 0,
+      "n_used": 180,
+      "name": "sex",
+      "over_threshold": true
+    },
+    {
+      "by_arm": {
+        "A": {
+          "counts": {
+            "65plus": 0,
+            "under65": 60
+          },
+          "n": 60,
+          "proportions": {
+            "65plus": 0.0,
+            "under65": 1.0
+          }
+        },
+        "B": {
+          "counts": {
+            "65plus": 0,
+            "under65": 60
+          },
+          "n": 60,
+          "proportions": {
+            "65plus": 0.0,
+            "under65": 1.0
+          }
+        },
+        "C": {
+          "counts": {
+            "65plus": 4,
+            "under65": 56
+          },
+          "n": 60,
+          "proportions": {
+            "65plus": 0.0666666666667,
+            "under65": 0.933333333333
+          }
+        }
+      },
+      "chi2": {
+        "columns": 3,
+        "cramers_v": 0.213200716356,
+        "df": 2,
+        "min_expected": 1.33333333333,
+        "n": 180,
+        "p_value": 0.0167240229885,
+        "rows": 2,
+        "statistic": 8.18181818182
+      },
+      "comparisons": [
+        {
+          "arm": "A",
+          "comparator": "rest",
+          "level": "65plus",
+          "proportion_arm": 0.0,
+          "proportion_comparator": 0.0333333333333,
+          "smd": -0.262612865719
+        },
+        {
+          "arm": "A",
+          "comparator": "rest",
+          "level": "under65",
+          "proportion_arm": 1.0,
+          "proportion_comparator": 0.966666666667,
+          "smd": 0.262612865719
+        },
+        {
+          "arm": "B",
+          "comparator": "rest",
+          "level": "65plus",
+          "proportion_arm": 0.0,
+          "proportion_comparator": 0.0333333333333,
+          "smd": -0.262612865719
+        },
+        {
+          "arm": "B",
+          "comparator": "rest",
+          "level": "under65",
+          "proportion_arm": 1.0,
+          "proportion_comparator": 0.966666666667,
+          "smd": 0.262612865719
+        },
+        {
+          "arm": "C",
+          "comparator": "rest",
+          "level": "65plus",
+          "proportion_arm": 0.0666666666667,
+          "proportion_comparator": 0.0,
+          "smd": 0.377964473009
+        },
+        {
+          "arm": "C",
+          "comparator": "rest",
+          "level": "under65",
+          "proportion_arm": 0.933333333333,
+          "proportion_comparator": 1.0,
+          "smd": -0.377964473009
+        }
+      ],
+      "kind": "categorical",
+      "levels": [
+        "65plus",
+        "under65"
+      ],
+      "max_abs_smd": 0.377964473009,
+      "n_missing": 0,
+      "n_used": 180,
+      "name": "age_grp",
+      "over_threshold": true
+    },
+    {
+      "by_arm": {
+        "A": {
+          "counts": {
+            "I": 3,
+            "II": 36,
+            "III": 21
+          },
+          "n": 60,
+          "proportions": {
+            "I": 0.05,
+            "II": 0.6,
+            "III": 0.35
+          }
+        },
+        "B": {
+          "counts": {
+            "I": 22,
+            "II": 19,
+            "III": 19
+          },
+          "n": 60,
+          "proportions": {
+            "I": 0.366666666667,
+            "II": 0.316666666667,
+            "III": 0.316666666667
+          }
+        },
+        "C": {
+          "counts": {
+            "I": 25,
+            "II": 27,
+            "III": 8
+          },
+          "n": 60,
+          "proportions": {
+            "I": 0.416666666667,
+            "II": 0.45,
+            "III": 0.133333333333
+          }
+        }
+      },
+      "chi2": {
+        "columns": 3,
+        "cramers_v": 0.281354279072,
+        "df": 4,
+        "min_expected": 16.0,
+        "n": 180,
+        "p_value": 9.88652407293e-06,
+        "rows": 3,
+        "statistic": 28.4976829268
+      },
+      "comparisons": [
+        {
+          "arm": "A",
+          "comparator": "rest",
+          "level": "I",
+          "proportion_arm": 0.05,
+          "proportion_comparator": 0.391666666667,
+          "smd": -0.90388657231
+        },
+        {
+          "arm": "A",
+          "comparator": "rest",
+          "level": "II",
+          "proportion_arm": 0.6,
+          "proportion_comparator": 0.383333333333,
+          "smd": 0.443942054896
+        },
+        {
+          "arm": "A",
+          "comparator": "rest",
+          "level": "III",
+          "proportion_arm": 0.35,
+          "proportion_comparator": 0.225,
+          "smd": 0.278855693267
+        },
+        {
+          "arm": "B",
+          "comparator": "rest",
+          "level": "I",
+          "proportion_arm": 0.366666666667,
+          "proportion_comparator": 0.233333333333,
+          "smd": 0.294085848838
+        },
+        {
+          "arm": "B",
+          "comparator": "rest",
+          "level": "II",
+          "proportion_arm": 0.316666666667,
+          "proportion_comparator": 0.525,
+          "smd": -0.431708752167
+        },
+        {
+          "arm": "B",
+          "comparator": "rest",
+          "level": "III",
+          "proportion_arm": 0.316666666667,
+          "proportion_comparator": 0.241666666667,
+          "smd": 0.167777934406
+        },
+        {
+          "arm": "C",
+          "comparator": "rest",
+          "level": "I",
+          "proportion_arm": 0.416666666667,
+          "proportion_comparator": 0.208333333333,
+          "smd": 0.461265604014
+        },
+        {
+          "arm": "C",
+          "comparator": "rest",
+          "level": "II",
+          "proportion_arm": 0.45,
+          "proportion_comparator": 0.458333333333,
+          "smd": -0.0167377203254
+        },
+        {
+          "arm": "C",
+          "comparator": "rest",
+          "level": "III",
+          "proportion_arm": 0.133333333333,
+          "proportion_comparator": 0.333333333333,
+          "smd": -0.486664263392
+        }
+      ],
+      "kind": "categorical",
+      "levels": [
+        "I",
+        "II",
+        "III"
+      ],
+      "max_abs_smd": 0.90388657231,
+      "n_missing": 0,
+      "n_used": 180,
+      "name": "stage",
+      "over_threshold": true
+    },
+    {
+      "by_arm": {
+        "A": {
+          "counts": {
+            "N": 39,
+            "Y": 21
+          },
+          "n": 60,
+          "proportions": {
+            "N": 0.65,
+            "Y": 0.35
+          }
+        },
+        "B": {
+          "counts": {
+            "N": 45,
+            "Y": 15
+          },
+          "n": 60,
+          "proportions": {
+            "N": 0.75,
+            "Y": 0.25
+          }
+        },
+        "C": {
+          "counts": {
+            "N": 51,
+            "Y": 9
+          },
+          "n": 60,
+          "proportions": {
+            "N": 0.85,
+            "Y": 0.15
+          }
+        }
+      },
+      "chi2": {
+        "columns": 3,
+        "cramers_v": 0.188561808316,
+        "df": 2,
+        "min_expected": 15.0,
+        "n": 180,
+        "p_value": 0.0407622039784,
+        "rows": 2,
+        "statistic": 6.4
+      },
+      "comparisons": [
+        {
+          "arm": "A",
+          "comparator": "rest",
+          "level": "N",
+          "proportion_arm": 0.65,
+          "proportion_comparator": 0.8,
+          "smd": -0.340777100548
+        },
+        {
+          "arm": "A",
+          "comparator": "rest",
+          "level": "Y",
+          "proportion_arm": 0.35,
+          "proportion_comparator": 0.2,
+          "smd": 0.340777100548
+        },
+        {
+          "arm": "B",
+          "comparator": "rest",
+          "level": "N",
+          "proportion_arm": 0.75,
+          "proportion_comparator": 0.75,
+          "smd": 0.0
+        },
+        {
+          "arm": "B",
+          "comparator": "rest",
+          "level": "Y",
+          "proportion_arm": 0.25,
+          "proportion_comparator": 0.25,
+          "smd": 0.0
+        },
+        {
+          "arm": "C",
+          "comparator": "rest",
+          "level": "N",
+          "proportion_arm": 0.85,
+          "proportion_comparator": 0.7,
+          "smd": 0.36514837167
+        },
+        {
+          "arm": "C",
+          "comparator": "rest",
+          "level": "Y",
+          "proportion_arm": 0.15,
+          "proportion_comparator": 0.3,
+          "smd": -0.36514837167
+        }
+      ],
+      "kind": "categorical",
+      "levels": [
+        "N",
+        "Y"
+      ],
+      "max_abs_smd": 0.36514837167,
+      "n_missing": 0,
+      "n_used": 180,
+      "name": "smoker",
+      "over_threshold": true
+    }
+  ],
+  "comparisons": [
+    {
+      "arm": "A",
+      "comparator": "rest"
+    },
+    {
+      "arm": "B",
+      "comparator": "rest"
+    },
+    {
+      "arm": "C",
+      "comparator": "rest"
+    }
+  ],
+  "continuous": [
+    {
+      "by_arm": {
+        "A": {
+          "mean": 49.7466666667,
+          "n": 60,
+          "sd": 7.65792968142
+        },
+        "B": {
+          "mean": 50.7366666667,
+          "n": 60,
+          "sd": 6.78884844998
+        },
+        "C": {
+          "mean": 55.6333333333,
+          "n": 60,
+          "sd": 7.08604899754
+        }
+      },
+      "comparisons": [
+        {
+          "arm": "A",
+          "comparator": "rest",
+          "n_arm": 60,
+          "n_comparator": 120,
+          "smd": -0.458578474214
+        },
+        {
+          "arm": "B",
+          "comparator": "rest",
+          "n_arm": 60,
+          "n_comparator": 120,
+          "smd": -0.264841915903
+        },
+        {
+          "arm": "C",
+          "comparator": "rest",
+          "n_arm": 60,
+          "n_comparator": 120,
+          "smd": 0.753562422861
+        }
+      ],
+      "kind": "continuous",
+      "max_abs_smd": 0.753562422861,
+      "n_missing": 0,
+      "n_used": 180,
+      "name": "age",
+      "over_threshold": true
+    },
+    {
+      "by_arm": {
+        "A": {
+          "mean": 27.9366666667,
+          "n": 60,
+          "sd": 2.73836315495
+        },
+        "B": {
+          "mean": 27.0333333333,
+          "n": 60,
+          "sd": 2.85227632357
+        },
+        "C": {
+          "mean": 24.85,
+          "n": 60,
+          "sd": 2.45691690498
+        }
+      },
+      "comparisons": [
+        {
+          "arm": "A",
+          "comparator": "rest",
+          "n_arm": 60,
+          "n_comparator": 120,
+          "smd": 0.711439121572
+        },
+        {
+          "arm": "B",
+          "comparator": "rest",
+          "n_arm": 60,
+          "n_comparator": 120,
+          "smd": 0.217934050564
+        },
+        {
+          "arm": "C",
+          "comparator": "rest",
+          "n_arm": 60,
+          "n_comparator": 120,
+          "smd": -0.996166786854
+        }
+      ],
+      "kind": "continuous",
+      "max_abs_smd": 0.996166786854,
+      "n_missing": 0,
+      "n_used": 180,
+      "name": "bmi",
+      "over_threshold": true
+    },
+    {
+      "by_arm": {
+        "A": {
+          "mean": 128.745,
+          "n": 60,
+          "sd": 8.1423235138
+        },
+        "B": {
+          "mean": 127.09,
+          "n": 60,
+          "sd": 8.40622650586
+        },
+        "C": {
+          "mean": 127.31,
+          "n": 60,
+          "sd": 8.07456143533
+        }
+      },
+      "comparisons": [
+        {
+          "arm": "A",
+          "comparator": "rest",
+          "n_arm": 60,
+          "n_comparator": 120,
+          "smd": 0.188984376
+        },
+        {
+          "arm": "B",
+          "comparator": "rest",
+          "n_arm": 60,
+          "n_comparator": 120,
+          "smd": -0.113530384848
+        },
+        {
+          "arm": "C",
+          "comparator": "rest",
+          "n_arm": 60,
+          "n_comparator": 120,
+          "smd": -0.0742748792994
+        }
+      ],
+      "kind": "continuous",
+      "max_abs_smd": 0.188984376,
+      "n_missing": 0,
+      "n_used": 180,
+      "name": "sbp",
+      "over_threshold": true
+    }
+  ],
+  "n": 180,
+  "reference": null,
+  "schema": "clinical-rand-balance/1",
+  "summary": {
+    "imbalanced": true,
+    "max_abs_smd": 0.996166786854,
+    "method": "Austin 2009 standardized mean difference; categorical chi-square test of independence",
+    "n_over_threshold": 7,
+    "threshold": 0.1
+  }
+}

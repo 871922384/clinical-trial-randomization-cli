@@ -1,0 +1,75 @@
+{
+  "allocation_test": {
+    "chi2": 0.2,
+    "df": 1,
+    "exact_binomial_p": 0.737554308984,
+    "expected": {
+      "Control": 40.0,
+      "Treatment": 40.0
+    },
+    "method": "Pearson chi-square goodness of fit",
+    "min_expected": 40.0,
+    "observed": {
+      "Control": 42,
+      "Treatment": 38
+    },
+    "p_value": 0.654720846019,
+    "statistic": 0.2
+  },
+  "allocations": {
+    "by_arm": {
+      "Control": 42,
+      "Treatment": 38
+    },
+    "total": 80
+  },
+  "artifact": {
+    "bytes": 1200,
+    "columns": [
+      "sequence",
+      "envelope",
+      "arm"
+    ],
+    "filename": "simple.csv",
+    "rows": 80,
+    "sha256": "7ebfb54a0a31b56f314dfa5fa68907bdd34528212471bf179d9e6cf6a0a9ba4e"
+  },
+  "checks": [
+    {
+      "detail": "sequence must run 1..N without gaps",
+      "name": "sequence_contiguous",
+      "ok": true
+    },
+    {
+      "detail": "80 labeled rows out of 80",
+      "name": "arm_counts_match_rows",
+      "ok": true
+    }
+  ],
+  "engine": "simple",
+  "notes": [
+    "synthetic_demo_only",
+    "the seed itself is not stored; only its one-way SHA-256 commitment is recorded",
+    "pass --seed to verify-receipt to recompute the artifact exactly"
+  ],
+  "parameters": {
+    "arms": [
+      {
+        "name": "Control",
+        "weight": 1
+      },
+      {
+        "name": "Treatment",
+        "weight": 1
+      }
+    ],
+    "n": 80,
+    "ratio": "Control:1,Treatment:1"
+  },
+  "schema": "clinical-rand-receipt/1",
+  "seed_commitment_sha256": "9e77035a513dcc39181b7c7e1c53acc40a8aba243b5df327a33622f8e055eef7",
+  "tool": {
+    "name": "clinical-rand",
+    "version": "1.0.0"
+  }
+}

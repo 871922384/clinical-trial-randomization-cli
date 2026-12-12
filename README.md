@@ -1,224 +1,307 @@
 # clinical-trial-randomization-cli
 
-**Zero-dependency Python library and CLI for auditable clinical trial randomization** — simple randomization, variable permuted blocks, stratified permuted blocks, and Pocock–Simon minimization, with SHA-256 manifests, chi-square balance checks, CONSORT methods text, a publication-grade vector SVG, and an independent R cross-check.
+**Zero-dependency Python library and CLI for auditable clinical trial randomization schedules, allocation concealment receipts, and covariate balance checks.**
 
-![Allocation balance under stratified permuted-block randomization](gallery/allocation_balance_demo.svg)
+`clinical-rand` generates reproducible allocation sequences with a SHA-256
+counter-mode DRBG, writes tamper-evident audit receipts, checks baseline
+balance with Austin (2009) standardized mean differences, and drafts the
+CONSORT 2010 randomization methods paragraph. Python 3.10+ standard library
+only.
 
-> **Scope.** All data in this repository are 100% synthetic teaching examples marked `synthetic_demo_only`. The package is a methodological aid for generating and auditing allocation schedules. It does not constitute medical diagnosis, drug prescribing, or management of real patient data. Formal regulatory trials must follow GCP and independent statistician double-verification.
+> **Scope and data.** Every dataset and example in this repository is synthetic
+> and marked `synthetic_demo_only`; participant identifiers use the `SYN-`
+> prefix. The tool is a statistical and trial-methodology aid. It does not
+> provide diagnosis, treatment selection, or patient-management advice. A real
+> regulatory trial still requires GCP procedures, an independent statistician,
+> and a validated system.
 
 ---
 
 ## Why this tool
 
-Randomization is the methodological backbone of the parallel-group RCT, yet allocation lists are often produced in opaque spreadsheets. This project makes the whole chain inspectable:
+Allocation lists are often produced in opaque spreadsheets that cannot be
+audited later. This project keeps the whole chain inspectable:
 
-- the **sequence** is produced by an explicit integer-only SplitMix64 generator, not by an implementation-defined library call;
-- the **table** is written as deterministic CSV with LF endings;
-- the **audit manifest** records the exact SHA-256 digest, parameters, arm counts, block-level integrity, stratum-level balance, chi-square test and a CONSORT draft paragraph;
-- `rct-rand verify` recomputes everything and fails loudly on a one-byte change;
-- an **R base script** independently recomputes block ratios and the chi-square test.
-
-No third-party runtime dependencies. Python ≥ 3.10.
-
-## Methods
-
-| Command | Method | What is guaranteed |
-| --- | --- | --- |
-| `simple` | Simple randomization | Independent allocation with probability `ratio / sum(ratio)`; any `k ≥ 2` arms |
-| `block` | Permuted block randomization | Every complete block contains exactly `ratio[i] × size / sum(ratio)` in arm `i`; fixed or randomly varying block sizes |
-| `stratified` | Stratified permuted block randomization | Independent sequence per Cartesian stratum; per-stratum balance table; multi-centre and multi-covariate designs |
-| `minimize` | Pocock–Simon minimization (1975) | Sequential allocation minimizing weighted marginal imbalance over discrete prognostic factors; configurable biased-coin probability `p` (default 0.75), `range` or `variance` criterion |
-
-Variable block sizes such as `--block-sizes 4,6,8` are selected at random without immediate repetition. They prevent investigators from predicting the next allocation, which is the reason CONSORT guidance recommends them over a single fixed block length.
+- an explicit **SHA-256 counter-mode DRBG** (not an implementation-defined
+  library call) produces the sequence;
+- the **CSV is byte-stable**, with LF endings and no wall-clock metadata;
+- the **receipt** commits to the seed (one-way), the schedule digest, arm
+  counts, block structure, and strata;
+- `verify-receipt` detects a one-byte edit and can recompute the entire
+  artifact from the seed;
+- **R 4.6.1** independently reproduces the SMDs, chi-square tests, and
+  minimization scores to `1.78e-15` (`docs/r-crosscheck.md`).
 
 ## Install
 
 ```bash
-python -m pip install clinical_trial_randomization_cli-1.0.0-py3-none-any.whl
-rct-rand --version
+python -m pip install .
+clinical-rand --version
 ```
 
-From source:
+Or build a wheel:
 
 ```bash
-python -m pip install -e .
-python3 -m unittest discover -s tests -v
+python -m build --wheel
+python -m pip install dist/clinical_trial_randomization_cli-1.0.0-py3-none-any.whl
 ```
 
-## CLI
+## Quick start
+
+### 1. Stratified permuted-block schedule
 
 ```bash
-# 1. Simple randomization, two arms, 1:1
-rct-rand simple --n 120 --arms A,B --ratio 1:1 --seed 20260101 --out-dir out
-
-# 2. Permuted blocks with varying lengths and a 2:1 ratio
-rct-rand block --n 90 --arms A,B --ratio 2:1 --block-sizes 6,9 --seed 20260101 --out-dir out
-
-# 3. Multi-centre stratified blocks (3 centres × 2 risk levels)
-rct-rand stratified \
-  --strata "center=C1,C2,C3;risk=low,high" \
-  --n-per-stratum 30 --arms A,B --ratio 2:1 --block-sizes 6,9 \
-  --seed 20260101 --out-dir out --certificate
-
-# 4. Pocock–Simon minimization on a synthetic enrollment queue
-rct-rand minimize data/synthetic_enrollment_demo.csv \
-  --factors center,risk,age_group --arms A,B --p-bias 0.75 \
-  --criterion range --weights center=2,risk=1,age_group=1 \
-  --seed 20260101 --out-dir out --certificate
-
-# 5. Verify a table against its manifest (non-zero exit on any mismatch)
-rct-rand verify out/stratified_block_allocation.csv \
-  --manifest out/stratified_block_manifest.json
+clinical-rand permuted-block \
+  --arms Control:1,Treatment:2 \
+  --n 40 \
+  --block-sizes 6 \
+  --strata "site=S1,S2;sex=F,M" \
+  --seed 20261212 \
+  --out schedule.csv \
+  --envelopes envelopes.md
 ```
 
-Each generation command writes:
+`--n` is the number of allocations **per stratum** when `--strata` is present.
+A receipt is written to `schedule.receipt.json` unless `--no-receipt` is given.
+Block sizes must be multiples of the weight sum; variable sizes such as
+`--block-sizes 4,6,8` are chosen without immediate repetition and must exactly
+fill each stratum.
 
-- `<prefix>_allocation.csv` — the full sequence with `subject_id`, enrollment order, stratum, block id, planned block size, position and arm;
-- `<prefix>_manifest.json` — parameters, SHA-256, counts, proportions, block and stratum balance, chi-square result, CONSORT text;
-- `<prefix>_audit.md` — optional Markdown certificate for the trial master file.
-
-### Audit manifest
-
-```json
-{
-  "schema": "rct-rand-audit/1.0",
-  "algorithm": "stratified_block",
-  "seed": 20260101,
-  "allocation": {
-    "file": "stratified_allocation_demo.csv",
-    "sha256": "dfd9ad29e188d8986dd500ee2b4fa5e19aa8842f620de9f8b02d47a4ac06a8f9",
-    "counts": {"A": 120, "B": 60}
-  },
-  "balance": {"test": "pearson_chi_square", "df": 5, "p_value": 1.0}
-}
-```
-
-The committed example is [gallery/audit_manifest_demo.json](gallery/audit_manifest_demo.json) and its certificate is [gallery/audit_certificate_demo.md](gallery/audit_certificate_demo.md).
-
-### Determinism boundary
-
-- **PRNG:** SplitMix64 implemented in `src/rct_rand/rng.py` using only 64-bit integer arithmetic. Same seed → same stream on every OS, Python build and libm.
-- **CSV:** UTF-8, LF line endings, fixed column order, no timestamps.
-- **JSON:** sorted keys, 12-significant-digit float quantisation, non-finite values mapped to `null`.
-- **Chi-square tail:** evaluated with `decimal` at 60 significant digits, so p-values do not depend on the platform's libm.
-- **SVG:** every coordinate is a rounded decimal string; no random ids, no fonts fetched, no timestamps.
-
-Rebuild the gallery and confirm it is byte-identical:
+### 2. Simple randomization with a goodness-of-fit check
 
 ```bash
-python scripts/build_gallery.py
-git diff --exit-code -- gallery
+clinical-rand simple --arms A:1,B:2 --n 120 --seed 20261212 --out simple.csv
 ```
+
+The JSON output reports observed and expected arm counts plus the Pearson
+chi-square statistic, degrees of freedom, p-value, and an exact two-sided
+binomial p-value for two-arm designs.
+
+### 3. Pocock-Simon minimization
+
+```bash
+clinical-rand minimization \
+  --input examples/synthetic_enrollment.csv \
+  --factors age_grp,stage,site \
+  --arms A:1,B:1 \
+  --metric range \
+  --p-bias 0.75 \
+  --seed 20261212 \
+  --out allocation_log.csv
+```
+
+The log records the chosen arm, the best and chosen imbalance scores, tie
+count, and whether the biased coin or the deterministic minimum was used. The
+receipt also commits to the input file digest.
+
+### 4. Covariate balance and Love plot
+
+```bash
+clinical-rand balance-check \
+  --input examples/synthetic_baseline.csv \
+  --arm-col arm \
+  --continuous age,bmi,sbp \
+  --categorical sex,age_grp,stage,smoker \
+  --threshold 0.10 \
+  --svg balance_love.svg
+```
+
+### 5. Verify a receipt
+
+```bash
+clinical-rand verify-receipt \
+  --schedule schedule.csv \
+  --receipt schedule.receipt.json \
+  --seed 20261212
+```
+
+Exit code `0` means every check passed; `1` means the schedule or receipt was
+altered; `2` means an input or usage error.
+
+### 6. CONSORT methods scaffold
+
+```bash
+clinical-rand consort-summary --receipt schedule.receipt.json --format md
+```
+
+## Commands
+
+| Command | Purpose |
+| --- | --- |
+| `permuted-block` (`block`) | Fixed or varying permuted blocks, arbitrary ratios, arbitrary strata |
+| `simple` | Complete randomization plus chi-square and exact binomial balance checks |
+| `minimization` (`minimize`) | Pocock-Simon minimization with `range` or `variance` imbalance |
+| `balance-check` | Austin (2009) SMDs, categorical chi-square tests, SVG Love plot |
+| `verify-receipt` | SHA-256 and structural verification, optional exact recomputation |
+| `consort-summary` | CONSORT 2010 items 8a, 8b, 9, 10 methods scaffold |
+| `engines` | List engines and parameters (`--json` supported) |
+| `r-code` | Print `blockrand`, `randomizeR`, `cobalt`, `tableone`, or base-R equivalents |
+
+Every generation command accepts `--seed`, `--out`, `--json`, and `--r-code`.
+`--help` documents the full option set.
+
+## Methods
+
+### Permuted blocks
+
+Within each stratum, every complete block contains exactly `weight_i × size / Σweight`
+allocations to arm `i`. Variable block sizes are sampled from the supplied list
+with a feasibility check, never repeating the previous size when an alternative
+still allows the stratum to be filled. The DRBG stream is personalized by the
+engine, ratio, block sizes, and stratum key, so changing any design component
+changes the sequence.
+
+### Simple randomization
+
+Each participant is assigned independently with probability
+`weight_i / Σweight`. Balance is tested with
+
+- Pearson `χ² = Σ (O_i − E_i)² / E_i`, `df = k − 1`;
+- for two arms, the exact two-sided binomial p-value using R's `binom.test`
+  inclusion rule.
+
+### Minimization (Pocock & Simon, 1975)
+
+For each participant, every candidate arm is scored by adding one to the
+participant's level in each prognostic factor and summing the imbalance:
+
+- `range`: `max(counts) − min(counts)`;
+- `variance`: population variance `Σ(counts − mean)²`.
+
+Integer numerators are used for exact tie detection. With probability
+`p_bias` (default `0.75`) the best arm is chosen; otherwise a uniformly random
+alternative is chosen. When several arms tie for best, one is selected
+uniformly. `--p-bias 1.0` gives deterministic minimization.
+
+### Standardized mean differences
+
+Continuous (Austin 2009):
+
+```text
+SMD = (mean_arm − mean_comparator) / sqrt((var_arm + var_comparator) / 2)
+```
+
+Binary indicator (Austin 2009):
+
+```text
+SMD = (p_arm − p_comparator) / sqrt((p_arm(1−p_arm) + p_comparator(1−p_comparator)) / 2)
+```
+
+With two arms, each arm is compared with the other. With more than two arms,
+the default is each arm versus all other arms; `--reference` compares every arm
+with a named reference instead. Categorical covariates also receive a Pearson
+chi-square test of independence and Cramér's V.
+
+## Determinism and audit receipts
+
+- JSON floats are quantized to 12 significant digits, and non-finite values
+  become `null`, so artifacts are byte-identical across macOS and glibc.
+- CSV uses LF line endings; minimization scores are written with at most 12
+  significant digits.
+- Receipts contain no timestamp, hostname, or absolute path, so two runs with
+  the same inputs produce identical bytes.
+- The seed is **not** stored. `seed_commitment_sha256` is a one-way digest.
+  Keep the seed in a separate escrow if future recomputation is required.
+
+Receipt checks include `sha256_matches`, `byte_size_matches`,
+`columns_match`, `row_count_matches`, `arm_counts_match`,
+`sequence_contiguous`, `block_ratio_valid`, `envelopes_unique`, and, when
+`--seed` is supplied, `seed_recomputation`. A forged receipt that updates the
+hash of a tampered CSV still fails the structural block or arm-count checks.
+
+## R 4.6.1 cross-check
+
+`examples/r_cross_check.R` reproduces the reference values with base R only.
+The full 47-comparison table is in [`docs/r-crosscheck.md`](docs/r-crosscheck.md).
+
+| Family | Max abs delta |
+| --- | ---: |
+| Continuous SMD | 1.721e-15 |
+| Binary SMD | 0.000e+00 |
+| Chi-square GOF p-value | 1.110e-16 |
+| Chi-square independence p-value | 6.939e-18 |
+| Minimization range | 0.000e+00 |
+| Minimization variance | 1.776e-15 |
+| **Overall** | **1.776e-15** |
+
+```bash
+Rscript examples/r_cross_check.R /tmp/r_crosscheck.json
+python -m unittest discover -s tests -v -k RCrossCheck
+```
+
+The `blockrand` / `randomizeR` code printed by `--r-code` reproduces the
+**design**, not the exact clinical-rand sequence, because R packages use R's
+own RNG. Use the seed commitment and receipt for byte-level provenance.
 
 ## Python API
 
 ```python
-from rct_rand import stratified_block, build_manifest, render_allocation_csv, verify_allocation
-
-result = stratified_block(
-    {"center": ["C1", "C2", "C3"], "risk": ["low", "high"]},
-    n_per_stratum=30,
-    arms=["A", "B"],
-    ratio=[2, 1],
-    block_sizes=[6, 9],
-    seed=20260101,
+from clinical_rand_cli import (
+    balance_check,
+    build_receipt,
+    csv_text,
+    generate_permuted_block,
+    run_minimization,
+    verify_receipt,
 )
 
-csv_text = render_allocation_csv(result)
-manifest = build_manifest(result, csv_text, "allocation.csv")
-assert verify_allocation(csv_text, manifest)["ok"]
-
-for item in result.assignments[:3]:
-    print(item.subject_id, item.stratum, item.block_id, item.arm)
+result = generate_permuted_block(
+    [("Control", 1), ("Treatment", 1)],
+    n=20,
+    block_sizes=[4],
+    strata=[("site", ["S1", "S2"])],
+    seed="20261212",
+)
+text = csv_text(result.columns, result.rows)
+receipt = build_receipt(
+    result, seed="20261212", artifact_filename="schedule.csv", artifact_text=text
+)
 ```
 
-Minimization accepts any sequence of mappings:
+## Example data
 
-```python
-from rct_rand import minimize
+| File | Rows | Use |
+| --- | ---: | --- |
+| `examples/synthetic_baseline.csv` | 180 | Three-arm baseline cohort for SMDs and the Love plot |
+| `examples/synthetic_enrollment.csv` | 120 | Sequential enrollment with `age_grp`, `stage`, `site` |
+| `examples/r_cross_check.R` | - | Independent base-R reference |
 
-rows = [{"center": "C1", "risk": "low", "age_group": "45-64"}, ...]
-result = minimize(rows, factors=["center", "risk", "age_group"], p_bias=0.75, seed=7)
-```
+Regenerate with `python scripts/generate_synthetic_data.py`; the output is
+byte-identical.
 
-## R cross-check
-
-`examples/r_balance_check.R` uses base R only (`stats`, `utils`). It reads the allocation CSV, checks identifiers, verifies that every complete block matches the declared ratio, and recomputes the Pearson chi-square test across strata:
+## Development
 
 ```bash
-Rscript examples/r_balance_check.R gallery/stratified_allocation_demo.csv 2:1
-# {"rows":180,"strata":6,"chi_square":0,"df":5,"p_value":1,
-#  "blocks_checked":24,"blocks_ok":24,"duplicate_ids":0,"duplicate_orders":0}
+python -m pip install -e .
+python -m unittest discover -s tests -v
+bash scripts/build_gallery.sh
+python -m build --wheel
 ```
 
-The unit test suite runs this script and compares its chi-square statistic and p-value with the Python manifest.
+CI runs the suite on Python 3.10, 3.11, and 3.12, checks that the committed
+gallery is deterministic, builds a wheel, installs it into a fresh virtual
+environment, and runs the CLI smoke test. A separate job runs the R 4.6.1
+cross-check.
 
-## Visual summary
+## Compliance
 
-The figure at the top is regenerated from code and committed byte-for-byte. The left panel plots cumulative allocation shares by enrollment order; vertical guides mark completed blocks and dashed lines mark the target ratio. The right panel shows arm counts in each of the six synthetic strata. The example uses 2:1 allocation with varying block sizes (6, 9), so every stratum finishes at exactly 20 vs 10.
+- 100% synthetic demonstration data with `SYN-` identifiers.
+- No protected health information, patient records, or hospital data.
+- No journal ranking metrics or subscription-access workarounds.
+- No diagnosis, treatment selection, or patient-management advice.
+- No third-party runtime dependencies; `pyproject.toml` declares
+  `dependencies = []`.
 
-## Multi-language entry points
+## Links
 
-Reviewed methodology pages on [jikeyan.cn](https://jikeyan.cn/en/):
-
-| Language | Randomization primer |
-| --- | --- |
-| English | https://jikeyan.cn/en/glossary/randomization/ |
-| 简体中文 | https://jikeyan.cn/glossary/randomization/ |
-| 日本語 | https://jikeyan.cn/ja/glossary/randomization/ |
-| Español | https://jikeyan.cn/es/glossary/randomization/ |
-| Deutsch | https://jikeyan.cn/de/glossary/randomization/ |
-| 한국어 | https://jikeyan.cn/ko/glossary/randomization/ |
-| Français | https://jikeyan.cn/fr/glossary/randomization/ |
-| Português | https://jikeyan.cn/pt/glossary/randomization/ |
-
-Further reading (all links verified against the site sitemap):
-
-- Stratified randomization — https://jikeyan.cn/en/glossary/stratified-randomization/
-- Allocation ratio — https://jikeyan.cn/en/glossary/allocation-ratio/
-- Blinding — https://jikeyan.cn/en/glossary/blinding/
-- CONSORT 2010 — https://jikeyan.cn/en/glossary/consort-2010/
-- CONSORT reporting — https://jikeyan.cn/en/stats/consort-rct-reporting/
-- CONSORT checklist — https://jikeyan.cn/en/checklists/consort/
-- Chi-square test — https://jikeyan.cn/en/stats/chi-square-test/
-- SPIRIT protocol guidance — https://jikeyan.cn/stats/spirit-clinical-protocol/
-- Sample size calculator — https://jikeyan.cn/en/tools/sample-size-calculator/
-
-## 中文说明
-
-`clinical-trial-randomization-cli` 是一个**零第三方运行依赖**的临床试验随机分组与分配隐藏清单生成库，覆盖四类最常用的并行组随机化方法：
-
-1. **简单随机化**：支持双臂与多臂（k ≥ 2），任意整数分配比（`1:1`、`2:1`、`2:1:1`）。
-2. **区组随机化**：固定或可变区组长度（`--block-sizes 4,6,8`），每个完整区组严格满足设定比例。
-3. **分层区组随机化**：多中心、多协变量笛卡尔分层，每层独立序列并输出分层平衡表。
-4. **Pocock–Simon 动态最小化**：按预后因子加权最小化边际不平衡，偏币概率默认 0.75，支持 `range` / `variance` 准则。
-
-每次运行同时产出：
-
-- 确定性分配表 CSV（SHA-256 摘要固定）；
-- 审计清单 JSON（参数、种子、例数与比例、区组完整性、分层平衡、χ² 独立性检验、CONSORT 方法学草稿）；
-- 可选 Markdown 审计证书；
-- 出版级矢量 SVG 分组平衡图。
-
-`rct-rand verify` 会重算 SHA-256 与全部平衡指标，篡改 1 个字节即非零退出。`examples/r_balance_check.R` 用 R base 独立复核区组比例与 χ² 检验。
-
-**方法学边界**：本仓库全部数据为 `synthetic_demo_only` 合成教学示例，仅用于临床试验方法学与随机表生成教学参考，不构成医疗诊断、药物处方或真实患者数据管理；正式监管试验请遵循 GCP 与独立统计师双人核验。
-
-## Ecosystem
-
-Related open tools in the same reproducible-biostatistics series:
-
-- [clinical-table1-baseline-cli](https://github.com/871922384/clinical-table1-baseline-cli) — publication-grade Table 1 with R-verified statistics
-- [clinical-regression-models-cli](https://github.com/871922384/clinical-regression-models-cli) — regression model reporting helpers
-- [clinical-biostatistics-and-reporting-checklists](https://github.com/871922384/clinical-biostatistics-and-reporting-checklists) — CONSORT/STROBE reporting checklists
-- [clinical-research-figure-templates](https://github.com/871922384/clinical-research-figure-templates) — journal-ready figure templates
-
-## Methods references
-
-- Pocock SJ, Simon R. Sequential treatment assignment with balancing for prognostic factors in the controlled clinical trial. *Biometrics*. 1975;31(1):103–115.
-- Schulz KF, Altman DG, Moher D; CONSORT Group. CONSORT 2010 statement: updated guidelines for reporting parallel group randomised trials. *BMJ*. 2010;340:c332.
-- Chan AW, Tetzlaff JM, Gøtzsche PC, et al. SPIRIT 2013 explanation and elaboration. *BMJ*. 2013;346:e7586.
+- Tools catalogue: [https://jikeyan.cn/en/tools/](https://jikeyan.cn/en/tools/)
+- Research mesh: [https://global.jikeyan.cn/en/mesh/](https://global.jikeyan.cn/en/mesh/)
+- Downloads: [https://jikeyan.cn/download/](https://jikeyan.cn/download/)
+- Related projects:
+  - [jikeyan-research-mcp](https://github.com/871922384/jikeyan-research-mcp)
+  - [clinical-study-protocol-generator-cli](https://github.com/871922384/clinical-study-protocol-generator-cli)
+  - [clinical-research-latex-templates](https://github.com/871922384/clinical-research-latex-templates)
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Citation metadata is in [CITATION.cff](CITATION.cff).
+MIT. See [LICENSE](LICENSE).

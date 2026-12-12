@@ -1,0 +1,167 @@
+{
+  "allocations": {
+    "by_arm": {
+      "Control": 80,
+      "Treatment": 80
+    },
+    "by_stratum": {
+      "site=S1|sex=F": {
+        "allocations": 40,
+        "block_sizes": [
+          6,
+          4,
+          6,
+          4,
+          6,
+          4,
+          6,
+          4
+        ],
+        "blocks": 8,
+        "by_arm": {
+          "Control": 20,
+          "Treatment": 20
+        }
+      },
+      "site=S1|sex=M": {
+        "allocations": 40,
+        "block_sizes": [
+          4,
+          6,
+          4,
+          6,
+          4,
+          6,
+          4,
+          6
+        ],
+        "blocks": 8,
+        "by_arm": {
+          "Control": 20,
+          "Treatment": 20
+        }
+      },
+      "site=S2|sex=F": {
+        "allocations": 40,
+        "block_sizes": [
+          6,
+          4,
+          6,
+          4,
+          6,
+          4,
+          6,
+          4
+        ],
+        "blocks": 8,
+        "by_arm": {
+          "Control": 20,
+          "Treatment": 20
+        }
+      },
+      "site=S2|sex=M": {
+        "allocations": 40,
+        "block_sizes": [
+          4,
+          6,
+          4,
+          6,
+          4,
+          6,
+          4,
+          6
+        ],
+        "blocks": 8,
+        "by_arm": {
+          "Control": 20,
+          "Treatment": 20
+        }
+      }
+    },
+    "total": 160
+  },
+  "artifact": {
+    "bytes": 6247,
+    "columns": [
+      "sequence",
+      "site",
+      "sex",
+      "stratum",
+      "block",
+      "position_in_block",
+      "envelope",
+      "arm"
+    ],
+    "filename": "schedule.csv",
+    "rows": 160,
+    "sha256": "9dc1abea2500086036c35d34fb3646a0151c6c771fb080a3fe69e1a2bb229955"
+  },
+  "checks": [
+    {
+      "detail": "sequence must run 1..N without gaps",
+      "name": "sequence_contiguous",
+      "ok": true
+    },
+    {
+      "detail": "160 labeled rows out of 160",
+      "name": "arm_counts_match_rows",
+      "ok": true
+    },
+    {
+      "detail": "every block matches the allocation ratio",
+      "name": "block_ratio_valid",
+      "ok": true
+    },
+    {
+      "detail": "envelope numbers must be unique",
+      "name": "envelopes_unique",
+      "ok": true
+    }
+  ],
+  "engine": "permuted-block",
+  "notes": [
+    "synthetic_demo_only",
+    "the seed itself is not stored; only its one-way SHA-256 commitment is recorded",
+    "pass --seed to verify-receipt to recompute the artifact exactly"
+  ],
+  "parameters": {
+    "arms": [
+      {
+        "name": "Control",
+        "weight": 1
+      },
+      {
+        "name": "Treatment",
+        "weight": 1
+      }
+    ],
+    "block_sizes": [
+      4,
+      6
+    ],
+    "n_per_stratum": 40,
+    "ratio": "Control:1,Treatment:1",
+    "strata": [
+      {
+        "levels": [
+          "S1",
+          "S2"
+        ],
+        "name": "site"
+      },
+      {
+        "levels": [
+          "F",
+          "M"
+        ],
+        "name": "sex"
+      }
+    ]
+  },
+  "schema": "clinical-rand-receipt/1",
+  "seed_commitment_sha256": "9e77035a513dcc39181b7c7e1c53acc40a8aba243b5df327a33622f8e055eef7",
+  "tool": {
+    "name": "clinical-rand",
+    "version": "1.0.0"
+  }
+}

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "clinical-trial-randomization-cli"
 version = "1.0.0"
-description = "Zero-dependency Python library and CLI for clinical trial randomization (simple, variable permuted block, stratified block, Pocock-Simon minimization) with SHA-256 audit verification, SVG balance plots and an R cross-check"
+description = "Zero-dependency Python library and CLI for auditable clinical trial randomization schedules, allocation concealment receipts, and covariate balance checks"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -17,8 +17,9 @@ keywords = [
     "stratified randomization",
     "minimization",
     "Pocock-Simon",
-    "CONSORT",
     "allocation concealment",
+    "standardized mean difference",
+    "CONSORT",
     "biostatistics",
     "reproducibility",
 ]
@@ -43,7 +44,7 @@ Issues = "https://github.com/871922384/clinical-trial-randomization-cli/issues"
 Changelog = "https://github.com/871922384/clinical-trial-randomization-cli/releases"
 
 [project.scripts]
-rct-rand = "rct_rand.cli:main"
+clinical-rand = "clinical_rand_cli.cli:main"
 
 [tool.setuptools]
 package-dir = { "" = "src" }
@@ -52,4 +53,4 @@ package-dir = { "" = "src" }
 where = ["src"]
 
 [tool.setuptools.package-data]
-rct_rand = ["py.typed"]
+clinical_rand_cli = ["py.typed"]
